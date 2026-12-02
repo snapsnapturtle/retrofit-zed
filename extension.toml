@@ -1,6 +1,6 @@
 id = "retrofit-theme"
 name = "Retrofit Theme"
-version = "0.0.1"
+version = "0.2.0"
 schema_version = 1
 authors = ["Jonah Möller <jonah.moeller@googlemail.com>"]
 description = "A carefully crafted Zed theme with muted accent colors optimized for readability on dark backgrounds."
