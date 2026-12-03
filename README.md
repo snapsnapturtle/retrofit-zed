@@ -15,7 +15,7 @@ Issues and pull requests welcome!
 
    ```sh
    git switch main && git pull
-   git tag 0.3.0
+   git tag -m "0.3.0" 0.3.0
    git push origin 0.3.0
    ```
 
@@ -27,5 +27,4 @@ Issues and pull requests welcome!
 If the workflow fails:
 
 - **Version check fails:** the tag and `extension.toml` differ. Delete the tag, fix the version on `main`, and tag again.
-- **"Reference already exists":** a previous run left the branch `retrofit-theme-v<version>` in the fork. Delete that branch and re-run the job.
 - **Authentication errors:** the `COMMITTER_TOKEN` secret is expired or lacks the `repo` and `workflow` scopes.
