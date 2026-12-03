@@ -3,18 +3,24 @@ name: Release
 on:
   push:
     tags:
-      - "v*"
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
     uses: ./.github/workflows/build-and-test.yml
-    secrets: inherit
   update-registry:
+    needs: build-and-test
     runs-on: ubuntu-latest
     steps:
-      - uses: huacnlee/zed-extension-action@v2
+      - uses: actions/checkout@v7
+      - name: Check that the tag matches the extension.toml version
+        run: grep -qx "version = \"$GITHUB_REF_NAME\"" extension.toml
+      - uses: huacnlee/zed-extension-action@8cd592a0d24e1e41157740f1a529aeabddc88a1b # v2.0.0
         with:
-          extension-name: retrofit
+          extension-name: retrofit-theme
           push-to: snapsnapturtle/extensions
         env:
           # the personal access token should have "repo" & "workflow" scopes
